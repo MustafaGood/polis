@@ -14,6 +14,8 @@ const ShareAndEmbed = () => {
   const participantUrl = conversationData.treevite_enabled
     ? Url.urlPrefix + 'alpha/' + params.conversation_id
     : Url.urlPrefix + params.conversation_id
+  const isLocal = ['localhost', '127.0.0.1'].includes(document.location.hostname)
+  const localEidTestUrl = `http://127.0.0.1:4322/${encodeURIComponent(params.conversation_id)}`
 
   const constructEmbeddedOnMarkup = () => {
     return (
@@ -58,6 +60,14 @@ const ShareAndEmbed = () => {
             {participantUrl}
           </a>
         </Text>
+        {isLocal && (
+          <Text sx={{ display: 'block', mb: [2] }}>
+            <a href={localEidTestUrl} target="_blank" rel="noopener noreferrer">
+              Local BankID/Freja prototype
+            </a>
+            {' (requires the local test server; authentication may not work)'}
+          </Text>
+        )}
       </Box>
       <Box sx={{ mb: [5] }}>
         <Text

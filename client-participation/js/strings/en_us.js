@@ -5,13 +5,13 @@ var s = {};
 // Text on the card
 
 s.participantHelpWelcomeText =
-  "Welcome to a new kind of conversation — </b>vote</b> on other people's statements — </b> the more the better.</b>";
+  "Welcome to a new kind of conversation. Vote on other people's statements; the more the better.";
 
 s.agree = "Agree";
 s.disagree = "Disagree";
 s.pass = "Pass / Unsure";
 
-s.writePrompt = "Share your perspective (you are not replying — submit a stand-alone statement)";
+s.writePrompt = "Share your perspective (you are not replying; submit a stand-alone statement)";
 s.anonPerson = "Anonymous";
 s.importantCheckbox = "Important/Significant";
 s.importantCheckboxDesc =
@@ -81,7 +81,7 @@ s.helpWhatDoIDoTitle = " What do I do?";
 s.helpWhatDoIDo =
   "Vote on other people's statements by clicking 'agree' or 'disagree'. Write a statement (keep each to a single idea). Invite your friends to the conversation!";
 s.writeCommentHelpText =
-  "Are your perspectives or experiences missing from the conversation? If so, </b>add them </b> in the box below — </b>one at a time</b>.";
+  "Are your perspectives or experiences missing from the conversation? If so, add them in the box below, one at a time.";
 s.helpWriteListIntro = "What makes for a good statement?";
 s.helpWriteListStandalone = "A stand-alone idea";
 s.helpWriteListRaisNew = "A new perspective, experience, or issue";

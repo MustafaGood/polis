@@ -38,6 +38,7 @@ const renderWithProviders = (component, options = {}) => {
 describe('SignIn', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    window.history.pushState({}, '', '/signin')
     mockAuth.isAuthenticated = false
     mockAuth.isLoading = false
   })
@@ -62,8 +63,26 @@ describe('SignIn', () => {
     fireEvent.click(signInButton)
 
     expect(mockAuth.signinRedirect).toHaveBeenCalledWith({
-      state: { returnTo: '/' }
+      state: { returnTo: '/signin' }
     })
+  })
+
+  it('starts the same sign in flow from the header link', () => {
+    renderWithProviders(<SignIn authed={false} />)
+
+    fireEvent.click(screen.getByRole('link', { name: 'Sign in' }))
+
+    expect(mockAuth.signinRedirect).toHaveBeenCalledWith({
+      state: { returnTo: '/signin' }
+    })
+  })
+
+  it('does not start sign in when opening the header link in a new tab', () => {
+    renderWithProviders(<SignIn authed={false} />)
+
+    fireEvent.click(screen.getByRole('link', { name: 'Sign in' }), { ctrlKey: true })
+
+    expect(mockAuth.signinRedirect).not.toHaveBeenCalled()
   })
 
   it('has correct button id for testing', () => {

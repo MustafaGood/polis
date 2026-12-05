@@ -70,8 +70,16 @@ describe('ShareAndEmbed', () => {
   it('displays share link', () => {
     renderWithProviders(<ShareAndEmbed />)
     expect(screen.getByText('Share')).toBeInTheDocument()
-    const link = screen.getByRole('link', { name: /test123/ })
+    const link = screen.getByRole('link', { name: /localhost\/test123/ })
     expect(link).toHaveAttribute('href', expect.stringContaining('test123'))
+  })
+
+  it('links to the current conversation in the local eID prototype', () => {
+    renderWithProviders(<ShareAndEmbed />)
+    expect(screen.getByRole('link', { name: 'Local BankID/Freja prototype' })).toHaveAttribute(
+      'href',
+      'http://127.0.0.1:4322/test123'
+    )
   })
 
   it('displays embed code', () => {
@@ -122,7 +130,7 @@ describe('ShareAndEmbed', () => {
     const store = createMockStore({ treevite_enabled: true })
     renderWithProviders(<ShareAndEmbed />, { store })
 
-    const link = screen.getByRole('link', { name: /test123/ })
+    const link = screen.getByRole('link', { name: /localhost\/alpha\/test123/ })
     expect(link).toHaveAttribute('href', expect.stringContaining('/alpha/test123'))
   })
 })

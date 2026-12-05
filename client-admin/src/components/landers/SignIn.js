@@ -10,17 +10,18 @@ import { useAuth } from 'react-oidc-context'
 const SignIn = ({ authed }) => {
   const auth = useAuth()
 
+  const signIn = () =>
+    auth.signinRedirect({
+      state: { returnTo: window.location.pathname }
+    })
+
   const drawLoginForm = () => {
     return (
       <Box>
         <Button
           sx={{ my: [2] }}
           id="signinButton"
-          onClick={() =>
-            auth.signinRedirect({
-              state: { returnTo: window.location.pathname }
-            })
-          }>
+          onClick={signIn}>
           Sign In
         </Button>
       </Box>
@@ -32,7 +33,7 @@ const SignIn = ({ authed }) => {
   }
 
   return (
-    <StaticLayout>
+    <StaticLayout onSignIn={signIn}>
       <Box>
         <Heading as="h1" sx={{ my: [4, null, 5], fontSize: [6, null, 7] }}>
           Sign In

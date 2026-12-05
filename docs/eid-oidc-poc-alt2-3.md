@@ -59,6 +59,8 @@ I den lokala admin-klienten används Iduras signerade `id_token` som Bearer-toke
 
 Kopiera `client-participation-alpha/example.env` → `.env` och avkommentera OIDC-raderna, sedan `npm run dev`.
 
+På adminsidans **Distribute** visas en separat länk till den lokala eID-prototypen när admin öppnas via `localhost` eller `127.0.0.1`. Länken använder port 4322 och aktuellt samtals-ID, och kräver att alpha-devservern körs på den porten. Den vanliga delningslänken påverkas inte. För faktisk eID-inloggning måste testserverns origin och callback vara godkända hos Idura.
+
 ## Testplan (mentor)
 
 ### Resultat från lokala enhetstester
