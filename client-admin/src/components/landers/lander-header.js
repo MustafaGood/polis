@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import PropTypes from 'prop-types'
 import { Flex, Box } from 'theme-ui'
 
 import { Link } from 'react-router'
@@ -27,7 +28,22 @@ class Header extends Component {
             </Link>
           </Box>
           <Box>
-            <Link sx={{ variant: 'links.nav' }} to="/signin">
+            <Link
+              sx={{ variant: 'links.nav' }}
+              to="/signin"
+              onClick={(event) => {
+                if (
+                  this.props.onSignIn &&
+                  event.button === 0 &&
+                  !event.metaKey &&
+                  !event.ctrlKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                ) {
+                  event.preventDefault()
+                  this.props.onSignIn()
+                }
+              }}>
               Sign in
             </Link>
           </Box>
@@ -35,6 +51,10 @@ class Header extends Component {
       </Box>
     )
   }
+}
+
+Header.propTypes = {
+  onSignIn: PropTypes.func
 }
 
 export default Header
