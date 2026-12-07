@@ -12,9 +12,15 @@ Jag använder de åtta kriterier som beskrivs i [WCAG-kriterier](./wcag-kriterie
 
 ## Före granskningen
 
-- [ ] Kontrollera att den lokala testmiljön fungerar.
-- [ ] Använd en testkonversation med testdata.
-- [ ] Skriv ner datum, branch, kodversion, webbläsare och vilka hjälpmedel som används.
+- [x] Kontrollera att den lokala testmiljön fungerar.
+- [x] Använd en testkonversation med testdata.
+- [x] Skriv ner datum, branch, kodversion, webbläsare och vilka hjälpmedel som används.
+
+### Uppgifter om testmiljön
+
+Kontrollen gjordes 7 december 2026 i den vanliga Polis-deltagarklienten. Testsidan `http://127.0.0.1/4fb5d2tvyn` och API-anropet till `participationInit` svarade båda med HTTP 200. Testkonversationens rubrik är ”Test av tillgänglighet i deltagarflödet”.
+
+Den lokala källkoden var på branchen `examensarbete-tillganglighet`, commit `61c594c`. Webbläsaren var Google Chrome 158.0.8127.108. Tangentbord användes vid de tidigare kontrollerna. Ingen skärmläsare användes, och versionen av klientkoden som serveras lokalt har inte verifierats mot den lokala commiten. Därför kan denna förkontroll inte räknas som en fullständig tillgänglighetsgranskning.
 
 ## Så ska jag granska flödet
 
