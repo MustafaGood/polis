@@ -10,13 +10,13 @@ Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullst�
 
 **28 december 2026–3 januari 2027**
 
-- [ ] Öppna [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars) och [comment-form.js](../client-participation/js/views/comment-form.js). Testa och dokumentera nuläget med tangentbord och skärmläsare. Efterkontroll med tangentbord är gjord, men nuläget före ändring och skärmläsare återstår.
+- [ ] Öppna [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars) och [comment-form.js](../client-participation/js/views/comment-form.js). Testa och dokumentera nuläget med tangentbord och skärmläsare. Efterkontroll med tangentbord är gjord; interaktiv testning av nuläget före ändring och skärmläsare återstår. Kodjämförelsen före/efter dokumenteras separat nedan.
 - [x] Kontrollera att kommentarsfältet har en tydlig etikett och begripliga instruktioner. Instruktionerna är kopplade till fältet med `aria-describedby`. Kriterier: 1.3.1 och 3.3.2.
 - [x] Testa tom text, text med bara mellanslag och för lång text. Inline-fel visas; fem riktade tester täcker dessa fall och att giltig text kan skickas. Kriterier: 3.3.1 och 3.3.3.
 - [x] Undersök gränsen och använd samma `CHARACTER_LIMIT` för `maxlength` och validering; fältet begränsas till 140 tecken.
 - [x] Sätt `aria-invalid="true"` på fältet vid valideringsfel, koppla till feltexten och ta bort felstatusen när texten rättas.
 - [x] Mät kontrasten för feltexten (`#b00020`) och fokusindikatorn (`#005fcc`) mot vit bakgrund: 7,33:1 respektive 5,98:1. Övriga faktiska bakgrunder behöver kontrolleras separat. Normal text behöver vanligtvis minst 4,5:1 enligt 1.4.3, som ligger utanför det valda urvalet.
-- [ ] Testa ändringarna med tangentbord och skärmläsare. Tangentbordskontroller är delvis gjorda; skärmläsare och jämförelse före/efter återstår.
+- [ ] Testa ändringarna med tangentbord och skärmläsare. Tangentbordskontroller är delvis gjorda; skärmläsarutdata och interaktiv jämförelse före/efter återstår.
 
 ## Vecka 2: Tangentbord och fokus
 
@@ -36,10 +36,10 @@ Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullst�
 **11–15 januari 2027**
 
 - [x] Granska status och fel i [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars), [comment-form.js](../client-participation/js/views/comment-form.js), [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars), [vote-view.js](../client-participation/js/views/vote-view.js) och [participation.js](../client-participation/js/views/participation.js). Kommentarbekräftelsen visas som `status`; efter en tangentbordsröst återställs fokus till samma röstningsknapp när nästa påstående visas. `participation.js` fokuserar även skrivfältet när skrivfliken öppnas och inställningen kräver det.
-- [ ] Testa med skärmläsare om bekräftelser, fel och information om nästa påstående läses upp. Kontrollera befintliga `role="alert"` innan mer ARIA läggs till. Kriterium: 4.1.3.
+- [ ] Testa med skärmläsare om bekräftelser, fel och information om nästa påstående läses upp. Statisk kontroll visar befintliga `role="alert"` på felmeddelanden och `role="status"` på kommentarbekräftelse och nästa-påstående-information. `commentNotQuestionAlert` har samtidigt `aria-hidden="true"` och `role="alert"` på både behållare och barn; visning/döljning ändrar bara `display`. Ingen ytterligare ARIA har lagts till. Ingen skärmläsarapp fanns i den tillgängliga appinventeringen, så uppläsning och eventuell dubblering är inte testad. Kriterium: 4.1.3.
 - [x] Använd `role="status"` för vanlig återkoppling. Bekräftelsen efter kommentar har rollen och syntes som status i webbläsarens tillgänglighetsträd. Kontroll av uppläsning, dubbla uppläsningar och `aria-hidden` med skärmläsare återstår.
-- [ ] Testa hela flödet igen med tangentbord och skärmläsare. Använd automatiska verktyg som komplement och kontrollera deras resultat manuellt.
-- [ ] Jämför med nuläget och dokumentera åtgärdade problem, kvarvarande problem och granskningens begränsningar.
+- [ ] Testa hela flödet igen med tangentbord och skärmläsare. Riktade tangentbordstester är gjorda, men ett fullständigt omtest av flödet och skärmläsartest återstår. Använd automatiska verktyg som komplement och kontrollera deras resultat manuellt.
+- [x] Jämför koden med nuläget före tillgänglighetsändringarna i Git-historiken (baslinje `d1e3b07`) och dokumentera åtgärdade problem, kvarvarande problem och begränsningar. Ändringarna omfattar bland annat kopplade instruktioner och 140-teckengräns för kommentarsfältet, kopplade valideringsfel, statusmeddelanden och fokusåterställning efter tangentbordsröst. Jämförelsen är statisk; interaktiv baslinje och skärmläsaruppläsning är inte verifierade.
 
 ## Demonstration
 
