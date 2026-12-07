@@ -54,6 +54,17 @@ body {
     box-shadow ease-in-out 0.15s;
 }
 
+#comment_form_textarea:focus,
+#comment_button:focus,
+.reactionButton:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.comment-character-limit-error {
+  color: #b00020;
+}
+
 p {
   margin: 0 0 10px;
 }

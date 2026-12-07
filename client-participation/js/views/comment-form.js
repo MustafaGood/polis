@@ -16,6 +16,11 @@ var $ = require("jquery");
 var _ = require("lodash");
 
 var CHARACTER_LIMIT = Constants.CHARACTER_LIMIT;
+var COMMENT_FIELD_ERROR_IDS = [
+  "commentCharCountExceeded",
+  "comment_send_failed_empty_message",
+  "comment_send_failed_too_long_message"
+];
 
 // var CommentsByMeView = Handlebones.CollectionView.extend({
 //   modelView: CommentView
@@ -44,6 +49,7 @@ module.exports = Handlebones.ModelView.extend({
     ctx.desktop = !display.xs();
     ctx.hideHelp = !Utils.userCanSeeHelp() || preload.firstConv.help_type === 0;
     ctx.direction = Strings.direction ? Strings.direction : "ltr";
+    ctx.characterLimit = CHARACTER_LIMIT;
 
     ctx.no_write_hint = false; //preload.firstConv.write_hint_type === 0;
 
@@ -63,6 +69,23 @@ module.exports = Handlebones.ModelView.extend({
     // since there are now other warnings/tips showing, hide the default one
     this.$(".low_priority_tip").hide();
     this.$(id).show();
+  },
+  setCommentFieldError: function (errorId) {
+    var textarea = this.$("#comment_form_textarea");
+    var describedBy = (textarea.attr("aria-describedby") || "")
+      .split(/\s+/)
+      .filter(function (id) {
+        return id && COMMENT_FIELD_ERROR_IDS.indexOf(id) === -1;
+      });
+
+    if (errorId) {
+      describedBy.push(errorId);
+      textarea.attr("aria-invalid", "true");
+    } else {
+      textarea.removeAttr("aria-invalid");
+    }
+
+    textarea.attr("aria-describedby", describedBy.join(" "));
   },
   updateOneIdeaPerCommentMessage: function (formText) {
     // TODO I18N
@@ -116,6 +139,7 @@ module.exports = Handlebones.ModelView.extend({
     this.hideMessage("#comment_send_failed_conversation_closed_message");
     this.hideMessage("#comment_send_failed_xid_required_message");
     this.hideMessage("#comment_send_failed_xid_not_allowed_message");
+    this.setCommentFieldError(null);
     var form = $(arguments[0].target);
     var formText = form.val();
     var len = formText.length;
@@ -126,24 +150,14 @@ module.exports = Handlebones.ModelView.extend({
       // txt = "- " + remaining;
       num = -1 * remaining;
       txt = Strings.commentTooLongByChars;
-      // this.$("#comment_button").attr("disabled", "disabled");
-      // this.$("#comment_button").css("opacity", 0.3);
-      this.showMessage("#commentTooLongAlert");
-      // this.buttonActive = false;
       this.$("#commentCharCount").text("");
       this.$("#commentCharCount").hide();
       this.$("#commentCharCountExceeded").text(txt.replace("{{CHARACTERS_COUNT}}", num));
       this.$("#commentCharCountExceeded").show();
+      this.setCommentFieldError("commentCharCountExceeded");
     } else {
       num = remaining;
-      // this.$("#comment_button").attr("disabled", null);
-      // this.$("#comment_button").css("opacity", 1);
-      this.hideMessage("#commentTooLongAlert");
       this.maybeShowBasicTip();
-      // this.buttonActive = true;
-      // if (remaining > 0) {
-      // } else {
-      // }
       this.$("#commentCharCount").text(txt.replace("{{CHARACTERS_COUNT}}", num));
       this.$("#commentCharCount").show();
       this.$("#commentCharCountExceeded").text("");
@@ -183,9 +197,8 @@ module.exports = Handlebones.ModelView.extend({
         this.hideFormControls();
       }
     },
+    "input #comment_form_textarea": "textChange",
     "change #comment_form_textarea": "textChange",
-    "keyup #comment_form_textarea": "textChange",
-    "paste #comment_form_textarea": "textChange",
     "click #comment_button": "onSubmitClicked"
   },
   onSubmitClicked: function (e) {
@@ -194,6 +207,7 @@ module.exports = Handlebones.ModelView.extend({
   },
   submitComment: function (e) {
     var that = this;
+    this.setCommentFieldError(null);
     this.hideMessage("#comment_sent_message");
     this.hideMessage("#comment_send_failed_message");
     this.hideMessage("#comment_send_failed_empty_message");
@@ -207,12 +221,14 @@ module.exports = Handlebones.ModelView.extend({
       if (that.buttonActive) {
         that.buttonActive = false;
         serialize(that, function (attrs) {
-          if (attrs.txt.length === 0) {
+          if (/^\s*$/.test(attrs.txt)) {
+            that.setCommentFieldError("comment_send_failed_empty_message");
             that.showMessage("#comment_send_failed_empty_message");
             that.buttonActive = true;
             return;
           }
           if (attrs.txt.length > CHARACTER_LIMIT) {
+            that.setCommentFieldError("comment_send_failed_too_long_message");
             that.showMessage("#comment_send_failed_too_long_message");
             that.buttonActive = true;
             return;

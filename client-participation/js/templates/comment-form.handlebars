@@ -20,41 +20,29 @@
     dir={{direction}}> {{! protips column }}
 
   <p style="{{#unless desktop}}font-size:12px;{{/unless}}">
-      {{!-- present all hints to screen reader --}}
-
-      {{#if hideHelp}}
-        {{!-- even if help text is hidden, still screen read the main comment box label/prompt Jan2025 n/m show always --}}
-        <label for="comment_form_textarea">
-          {{{s.writeCommentHelpText}}}
-        </label>
-      {{else}}
-        <label for="comment_form_textarea"
-               style="display:block;">
-          {{{s.writeCommentHelpText}}}
-        </label>
-        <p>
-          {{{s.helpWriteListIntro}}}
-        </p>
-        <ul>
-          <li>{{{s.helpWriteListStandalone}}}</li>
-          <li>{{{s.helpWriteListRaisNew}}}</li>
-          <li>{{{s.helpWriteListShort}}}</li>
-        </ul>
-        <label for="comment_form_textarea" style="display:block">
-          {{{s.tipCommentsRandom}}}
-        </label>
-      {{/if}}
-
-      {{!-- end screen-reader-text --}}
+    <label for="comment_form_textarea">
+      {{{s.writeCommentHelpText}}}
+    </label>
   </p>
 
-  {{!-- present all hints to screen reader --}}
-  <div class="screen-reader-text">
-    <h2>{{s.commentWritingTipsHintsHeader}}</h2>
-    <label for="comment_form_textarea" style="display:block">{{charLimitString}}</label>
-    <label for="comment_form_textarea" style="display:block">{{s.tipNoQuestions}}</label>
-    <label for="comment_form_textarea" style="display:block">{{s.tipOneIdea}}</label>
-  </div> {{!-- end screen-reader-text --}}
+  <div id="comment_form_instructions">
+    {{#unless hideHelp}}
+      <p>{{{s.helpWriteListIntro}}}</p>
+      <ul>
+        <li>{{{s.helpWriteListStandalone}}}</li>
+        <li>{{{s.helpWriteListRaisNew}}}</li>
+        <li>{{{s.helpWriteListShort}}}</li>
+      </ul>
+      <p>{{{s.tipCommentsRandom}}}</p>
+    {{/unless}}
+
+    <div class="screen-reader-text">
+      <h2>{{s.commentWritingTipsHintsHeader}}</h2>
+      <p>{{charLimitString}}</p>
+      <p>{{s.tipNoQuestions}}</p>
+      <p>{{s.tipOneIdea}}</p>
+    </div>
+  </div>
 
 
   <p
@@ -63,9 +51,7 @@
     aria-hidden="true"
     style="display:none; {{#unless desktop}}font-size:12px{{/unless}}"
     >
-      <span aria-invalid="true" role="alert">
-        {{charLimitString}}
-      </span>
+    <span>{{charLimitString}}</span>
   </p>
 
 
@@ -118,6 +104,7 @@
         <textarea
           class="form-control"
           id="comment_form_textarea"
+          aria-describedby="comment_form_instructions"
           rows="1"
           style="
           display: inline-block;
@@ -128,7 +115,7 @@
           "
           name="txt"
           type="text"
-          maxlength="400"
+          maxlength="{{characterLimit}}"
           {{!-- placeholder="Submit your own opinions here. Shorter is better - break up your ideas. You are not responding to anyone else directly - comments are sent out randomly to all participants."  --}}
           placeholder="{{s.writePrompt}}"
           {{#if shouldAutofocusOnTextarea}}autofocus{{/if}}
@@ -171,13 +158,11 @@
         style="display: none; color: gray; {{#if desktop}}min-width: 20px;{{/if}}"
         class="comment_form_control_hideable unselectable">
       </span>
-      <label
+      <span
         id="commentCharCountExceeded"
-        for="comment_form_textarea"
-        role="alert"
-        style="display: none; color: red; {{#if desktop}}min-width: 20px;{{/if}}"
-        class="comment_form_control_hideable unselectable">
-      </label>
+        class="comment_form_control_hideable unselectable comment-character-limit-error"
+        style="display: none; {{#if desktop}}min-width: 20px;{{/if}}"
+      ></span>
       <button
         class="
           Btn
@@ -218,7 +203,9 @@
         <p
           id="comment_sent_message"
           style="display: none; {{#unless desktop}}font-size:12px{{/unless}}"
-          role="alert"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
           >
             <span style="margin-inline-start: 5px">
               {{{s.commentSent}}}

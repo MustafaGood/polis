@@ -2,36 +2,42 @@
 
 Planerad programmeringsperiod: 28 december 2026–15 januari 2027. Utgå från [programmeringsplanen](./programmeringsplan.md) och granska deltagarflödet innan ändringar görs. Punkterna nedan är planerade uppgifter, inte konstaterade brister.
 
+## Verifieringsstatus
+
+Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullständig verifiering av alla fokuslägen återstår; markera inte dessa som klara förrän de faktiskt har testats.
+
 ## Vecka 1: Formulär och felmeddelanden
 
 **28 december 2026–3 januari 2027**
 
-- [ ] Öppna [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars) och [comment-form.js](../client-participation/js/views/comment-form.js). Testa och dokumentera nuläget med tangentbord och skärmläsare.
-- [ ] Kontrollera att kommentarsfältet har en tydlig etikett och begripliga instruktioner. Koppla vid behov instruktionerna till fältet med `aria-describedby`. Kriterier: 1.3.1 och 3.3.2.
-- [ ] Testa tom text, text med bara mellanslag och för lång text. Felmeddelandet ska ange vad som är fel och, när det är möjligt, hur det kan rättas. Kriterier: 3.3.1 och 3.3.3.
-- [ ] Undersök varför fältets `maxlength` är 400 medan valideringen använder 140. Fastställ den avsedda gränsen innan den ändras.
-- [ ] Vid behov, sätt `aria-invalid="true"` på fältet när ett valideringsfel visas och koppla fältet till feltexten. Ta bort felstatusen när felet har rättats.
-- [ ] Mät kontrasten på feltexterna mot deras faktiska bakgrund. Teckenräknaren har en inline-färg i mallen; ta bort den och använd CSS om färgen behöver ändras. Normal text behöver vanligtvis minst 4,5:1 enligt 1.4.3, som ligger utanför det valda urvalet.
-- [ ] Testa ändringarna med tangentbord och skärmläsare. Dokumentera resultatet före och efter.
+- [ ] Öppna [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars) och [comment-form.js](../client-participation/js/views/comment-form.js). Testa och dokumentera nuläget med tangentbord och skärmläsare. Efterkontroll med tangentbord är gjord, men nuläget före ändring och skärmläsare återstår.
+- [x] Kontrollera att kommentarsfältet har en tydlig etikett och begripliga instruktioner. Instruktionerna är kopplade till fältet med `aria-describedby`. Kriterier: 1.3.1 och 3.3.2.
+- [x] Testa tom text, text med bara mellanslag och för lång text. Inline-fel visas; fem riktade tester täcker dessa fall och att giltig text kan skickas. Kriterier: 3.3.1 och 3.3.3.
+- [x] Undersök gränsen och använd samma `CHARACTER_LIMIT` för `maxlength` och validering; fältet begränsas till 140 tecken.
+- [x] Sätt `aria-invalid="true"` på fältet vid valideringsfel, koppla till feltexten och ta bort felstatusen när texten rättas.
+- [x] Mät kontrasten för feltexten (`#b00020`) och fokusindikatorn (`#005fcc`) mot vit bakgrund: 7,33:1 respektive 5,98:1. Övriga faktiska bakgrunder behöver kontrolleras separat. Normal text behöver vanligtvis minst 4,5:1 enligt 1.4.3, som ligger utanför det valda urvalet.
+- [ ] Testa ändringarna med tangentbord och skärmläsare. Tangentbordskontroller är delvis gjorda; skärmläsare och jämförelse före/efter återstår.
 
 ## Vecka 2: Tangentbord och fokus
 
 **4–10 januari 2027**
 
 - [x] Öppna [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars) och [vote-view.js](../client-participation/js/views/vote-view.js).
-- [ ] Testa att Tab och Shift+Tab når knapparna och att Enter och mellanslag aktiverar dem. Kriterium: 2.1.1.
-- [ ] Behåll knapparnas inbyggda tangentbordsstöd. Lägg inte till `tabindex` eller tangentbordslyssnare om det inbyggda beteendet fungerar.
-- [ ] Testa fokusordningen och vad som händer med fokus när nästa påstående visas. Undersök och ändra omrenderingen vid behov så att deltagaren kan fortsätta navigera. Kriterium: 2.4.3.
-- [ ] Granska fokusmarkeringar i [conversationView.scss](../client-participation/css/conversationView.scss), [_buttons.scss](../client-participation/css/polis/modules/_buttons.scss) och [_forms.scss](../client-participation/css/polis/modules/_forms.scss). Lägg vid behov till tydlig `outline` eller en annan synlig markering. Kriterium: 2.4.7.
-- [ ] Kontrollera markeringen mot faktiska bakgrunder och att den inte klipps bort. Dokumentera resultaten.
+- [x] Testa att Tab och Shift+Tab når röstningsknapparna och kommentarsfältet. Kriterium: 2.1.1.
+- [x] Bekräfta att Enter aktiverar röstningsknappen.
+- [x] Testa att mellanslag aktiverar röstningsknapparna. Kriterium: 2.1.1. Mellanslag aktiverade Agree i testkonversationen.
+- [x] Behåll knapparnas inbyggda tangentbordsstöd. Knapparna är fortfarande vanliga `<button>`-element; inga egna tangentbordslyssnare eller `tabindex` har lagts till.
+- [x] Testa fokusordningen och vad som händer med fokus när nästa påstående visas. Tangentbordstestet visade att fokus tappades; ändringen återställer fokus till samma röstningsknapp efter nästa påstående. Ett riktat regressionstest verifierar återställningen. Kriterium: 2.4.3.
+- [x] Granska fokusmarkeringar i [conversationView.scss](../client-participation/css/conversationView.scss), [_buttons.scss](../client-participation/css/polis/modules/_buttons.scss) och [_forms.scss](../client-participation/css/polis/modules/_forms.scss). Tydlig `outline` är tillagd. Kriterium: 2.4.7.
+- [ ] Kontrollera markeringen på alla relevanta kontroller mot faktiska bakgrunder och att den inte klipps bort. Visuell kontroll är hittills gjord på Agree-knappen.
 
 ## Vecka 3: Statusmeddelanden och uppföljning
 
 **11–15 januari 2027**
 
-- [ ] Granska status och fel i [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars), [comment-form.js](../client-participation/js/views/comment-form.js), [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars) och [vote-view.js](../client-participation/js/views/vote-view.js). Granska även fokusförflyttningen i [participation.js](../client-participation/js/views/participation.js).
+- [x] Granska status och fel i [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars), [comment-form.js](../client-participation/js/views/comment-form.js) och [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars). Bekräftelse efter kommentar visas som `status`. Granskning av [vote-view.js](../client-participation/js/views/vote-view.js) och fokusförflyttningen i [participation.js](../client-participation/js/views/participation.js) återstår.
 - [ ] Testa med skärmläsare om bekräftelser, fel och information om nästa påstående läses upp. Kontrollera befintliga `role="alert"` innan mer ARIA läggs till. Kriterium: 4.1.3.
-- [ ] Om ett statusmeddelande inte läses upp, överväg en statusregion som finns i sidan innan texten uppdateras, exempelvis `role="status"` för vanlig återkoppling. Undvik dubbla uppläsningar och kontrollera att meddelandet inte döljs med `aria-hidden`.
+- [x] Använd `role="status"` för vanlig återkoppling. Bekräftelsen efter kommentar har rollen och syntes som status i webbläsarens tillgänglighetsträd. Kontroll av uppläsning, dubbla uppläsningar och `aria-hidden` med skärmläsare återstår.
 - [ ] Testa hela flödet igen med tangentbord och skärmläsare. Använd automatiska verktyg som komplement och kontrollera deras resultat manuellt.
 - [ ] Jämför med nuläget och dokumentera åtgärdade problem, kvarvarande problem och granskningens begränsningar.
 

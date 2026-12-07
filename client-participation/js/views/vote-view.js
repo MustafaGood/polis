@@ -22,6 +22,14 @@ function getMatchingOfficialTranslation(translations) {
     return Utils.matchesUiLang(t.lang);
   })[0];
 }
+function getKeyboardVoteFocusSelector(event) {
+  var originalEvent = event && event.originalEvent;
+  var target = event && event.currentTarget;
+  if (originalEvent && originalEvent.detail === 0 && target && target.id) {
+    return "#" + target.id;
+  }
+  return null;
+}
 
 module.exports = Handlebones.ModelView.extend({
   name: "vote-view",
@@ -303,6 +311,7 @@ module.exports = Handlebones.ModelView.extend({
     }
 
     function onFail(err) {
+      that.nextVoteFocusSelector = null;
       this.animateIn();
       console.error(err);
 
@@ -330,6 +339,8 @@ module.exports = Handlebones.ModelView.extend({
     }
 
     function onVote(result) {
+      var focusSelector = this.nextVoteFocusSelector;
+      this.nextVoteFocusSelector = null;
       eb.trigger(eb.vote, this.mostRecentVoteType);
       eb.trigger(eb.interacted);
       setTimeout(PostMessageUtils.postVoteEvent);
@@ -352,6 +363,9 @@ module.exports = Handlebones.ModelView.extend({
       // Remove when this is fix is accepted
       // https://github.com/twbs/bootstrap/issues/12832
       this.$(".btn-vote").blur();
+      if (focusSelector) {
+        this.$(focusSelector).trigger("focus");
+      }
     }
 
     function showClosedConversationNotice() {
@@ -453,6 +467,7 @@ module.exports = Handlebones.ModelView.extend({
       return false;
     };
     this.participantAgreed = function (e) {
+      this.nextVoteFocusSelector = getKeyboardVoteFocusSelector(e);
       this.mostRecentVoteType = "agree";
       var tid = this.model.get("tid");
       var starred = this.model.get("starred");
@@ -469,7 +484,8 @@ module.exports = Handlebones.ModelView.extend({
       this.onButtonClicked();
       serverClient.agree(tid, starred, this.wipVote.high_priority).then(onVote.bind(this), onFail.bind(this));
     };
-    this.participantDisagreed = function () {
+    this.participantDisagreed = function (e) {
+      this.nextVoteFocusSelector = getKeyboardVoteFocusSelector(e);
       this.mostRecentVoteType = "disagree";
       var tid = this.model.get("tid");
       var starred = this.model.get("starred");
@@ -483,7 +499,8 @@ module.exports = Handlebones.ModelView.extend({
       this.onButtonClicked();
       serverClient.disagree(tid, starred, this.wipVote.high_priority).then(onVote.bind(this), onFail.bind(this));
     };
-    this.participantPassed = function () {
+    this.participantPassed = function (e) {
+      this.nextVoteFocusSelector = getKeyboardVoteFocusSelector(e);
       this.mostRecentVoteType = "pass";
       var tid = this.model.get("tid");
       var starred = this.model.get("starred");
