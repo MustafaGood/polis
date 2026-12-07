@@ -16,7 +16,7 @@ Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullst�
 - [x] Undersök gränsen och använd samma `CHARACTER_LIMIT` för `maxlength` och validering; fältet begränsas till 140 tecken.
 - [x] Sätt `aria-invalid="true"` på fältet vid valideringsfel, koppla till feltexten och ta bort felstatusen när texten rättas.
 - [x] Mät kontrasten för feltexten (`#b00020`) och fokusindikatorn (`#005fcc`) mot vit bakgrund: 7,33:1 respektive 5,98:1. Övriga faktiska bakgrunder behöver kontrolleras separat. Normal text behöver vanligtvis minst 4,5:1 enligt 1.4.3, som ligger utanför det valda urvalet.
-- [ ] Testa ändringarna med tangentbord och skärmläsare. Tangentbordskontroller är delvis gjorda: ett tomt Submit visar ett synligt fel med `role="alert"`, sätter `aria-invalid="true"` och kopplar feltexten via `aria-describedby`; ingen nätverksförfrågan skickades, och fältet återställs när texten ändras. Skärmläsarutdata och interaktiv jämförelse före/efter återstår.
+- [ ] Testa ändringarna med tangentbord och skärmläsare. En ny tabbkontroll nådde Agree → Disagree → Pass / Unsure → textruta → Submit, och Shift+Tab nådde kontrollerna bakåt. Tomt Submit visade felet med `role="alert"`; fältet fick `aria-invalid="true"` och `aria-describedby` refererade både instruktionen och feltexten. När text skrevs in försvann felet och `aria-invalid`; fältet återställdes efter testet. Alla skrivande nätverksmetoder var mockade, och inga röster eller texter skickades till API:t. Narrator var igång enligt användaren när tabbning och feltest kördes, men uppläst innehåll kunde inte bekräftas. Interaktiv jämförelse före/efter återstår, så punkten är inte klar.
 
 ## Vecka 2: Tangentbord och fokus
 
