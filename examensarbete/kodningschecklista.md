@@ -29,7 +29,7 @@ Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullst�
 - [x] Behåll knapparnas inbyggda tangentbordsstöd. Knapparna är fortfarande vanliga `<button>`-element; inga egna tangentbordslyssnare eller `tabindex` har lagts till.
 - [x] Testa fokusordningen och vad som händer med fokus när nästa påstående visas. Tangentbordstestet visade att fokus tappades; ändringen återställer fokus till samma röstningsknapp efter nästa påstående. Ett riktat regressionstest verifierar återställningen. Kriterium: 2.4.3.
 - [x] Lägg till en synlig fokusmarkering i den aktiva [conversationView.scss](../client-participation/css/conversationView.scss)-stilmallen: `3px solid #005fcc` med `2px` offset för länkar, knappar, fält och textfält i kommentarsvyn. Importkontrollen visade att [_buttons.scss](../client-participation/css/polis/modules/_buttons.scss) och [_forms.scss](../client-participation/css/polis/modules/_forms.scss) inte importeras av den aktiva stilmallen. Kriterium: 2.4.7.
-- [ ] Kontrollera markeringen på alla relevanta kontroller mot faktiska bakgrunder och att den inte klipps bort. I den uppdaterade byggversionen har Tab-test och visuell kontroll bekräftat synlig 3 px fokusram utan klippning på Agree, Disagree, Pass / Unsure, kommentarsfältet och Submit på den vita testsidan. Fokusmarkeringen för e-postfältet och prenumerationsknappen har bara kontrollerats beräknat; andra bakgrunder och visuella lägen återstår.
+- [ ] Kontrollera markeringen på alla relevanta kontroller mot faktiska bakgrunder och att den inte klipps bort. I den uppdaterade byggversionen har Tab-test och visuell kontroll bekräftat synlig 3 px fokusram utan klippning på Agree, Disagree, Pass / Unsure, kommentarsfältet och Submit på den vita testsidan. E-postfältet (vit bakgrund) och Subscribe-knappen (blå bakgrund) har nu också visuellt kontrollerats: `3px solid #005fcc` med `2px` offset var synlig och inte klippt i båda lägena. Övriga faktiska bakgrunder och visuella lägen återstår.
 
 ## Vecka 3: Statusmeddelanden och uppföljning
 
@@ -43,5 +43,5 @@ Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullst�
 
 ## Demonstration
 
-- [ ] Visa hur en deltagare röstar, skriver en kommentar och får återkoppling.
-- [ ] Visa vad som ändrats jämfört med före granskningen och beskriv vilka WCAG-kriterier som berörs.
+- [x] Visa hur en deltagare röstar, skriver en kommentar och får återkoppling. En mockad Pass-röst visade meddelandet att alla påståenden var besvarade. En testmening visades sedan som skickad med `role="status"` och formulärfältet rensades. Skrivande nätverksanrop var mockade och nådde inte API:t.
+- [x] Visa vad som ändrats jämfört med före granskningen och beskriv vilka WCAG-kriterier som berörs. Jämförelsen med `d1e3b07` visar kopplade fältinstruktioner och valideringsfel, statusmeddelanden, tangentbordsstöd samt fokusåterställning och fokusmarkering. Relevanta kriterier i urvalet: 1.3.1, 2.1.1, 2.4.3, 2.4.7, 3.3.1, 3.3.2, 3.3.3 och 4.1.3. Skärmläsaruppläsning och interaktiv baslinjejämförelse är fortfarande separata, ej verifierade moment.
