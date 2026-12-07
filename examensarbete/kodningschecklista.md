@@ -4,7 +4,7 @@ Planerad programmeringsperiod: 28 december 2026–15 januari 2027. Utgå från [
 
 ## Verifieringsstatus
 
-Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullständig verifiering av alla fokuslägen återstår; markera inte dessa som klara förrän de faktiskt har testats.
+Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullständig kontroll av fokus på övriga kontroller och bakgrunder återstår; markera inte dessa som klara förrän de faktiskt har testats.
 
 ## Vecka 1: Formulär och felmeddelanden
 
@@ -29,7 +29,7 @@ Gröna kryss betyder att punkten har kontrollerats. Skärmläsartest och fullst�
 - [x] Behåll knapparnas inbyggda tangentbordsstöd. Knapparna är fortfarande vanliga `<button>`-element; inga egna tangentbordslyssnare eller `tabindex` har lagts till.
 - [x] Testa fokusordningen och vad som händer med fokus när nästa påstående visas. Tangentbordstestet visade att fokus tappades; ändringen återställer fokus till samma röstningsknapp efter nästa påstående. Ett riktat regressionstest verifierar återställningen. Kriterium: 2.4.3.
 - [x] Lägg till en synlig fokusmarkering i den aktiva [conversationView.scss](../client-participation/css/conversationView.scss)-stilmallen: `3px solid #005fcc` med `2px` offset för länkar, knappar, fält och textfält i kommentarsvyn. Importkontrollen visade att [_buttons.scss](../client-participation/css/polis/modules/_buttons.scss) och [_forms.scss](../client-participation/css/polis/modules/_forms.scss) inte importeras av den aktiva stilmallen. Kriterium: 2.4.7.
-- [ ] Kontrollera markeringen på alla relevanta kontroller mot faktiska bakgrunder och att den inte klipps bort. Fokusramen syns på Submit; beräknad stil har även kontrollerats på e-postfältet, prenumerationsknappen och kommentarsfältet. Visuell kontroll av röstknapparna i den uppdaterade byggversionen, övriga bakgrunder och klippning återstår.
+- [ ] Kontrollera markeringen på alla relevanta kontroller mot faktiska bakgrunder och att den inte klipps bort. I den uppdaterade byggversionen har Tab-test och visuell kontroll bekräftat synlig 3 px fokusram utan klippning på Agree, Disagree, Pass / Unsure, kommentarsfältet och Submit på den vita testsidan. Fokusmarkeringen för e-postfältet och prenumerationsknappen har bara kontrollerats beräknat; andra bakgrunder och visuella lägen återstår.
 
 ## Vecka 3: Statusmeddelanden och uppföljning
 
