@@ -10,7 +10,7 @@ Om jag hittar problem ska jag undersöka hur de påverkar deltagaren och vilka f
 
 ## Min planering
 
-Jag utgår från min projektplan och har samlat planeringen i den här mappen. I [granskningsplanen](./granskningsplan.md) beskriver jag hur jag ska undersöka flödet. I dokumentet om [de valda kriterierna](./wcag-kriterier.md) förklarar jag vad jag ska kontrollera.
+Jag utgår från min [projektplan](./projektplan.pdf) och har samlat planeringen i den här mappen. I [granskningsplanen](./granskningsplan.md) beskriver jag hur jag ska undersöka flödet. I dokumentet om [de valda kriterierna](./wcag-kriterier.md) förklarar jag vad jag ska kontrollera.
 
 Jag har planerat tre veckors programmering från den 28 december 2026 till den 15 januari 2027. Under den tiden ska jag arbeta med formulär och felmeddelanden, tangentbord och fokus samt återkoppling till deltagaren. Mer information finns i [programmeringsplanen](./programmeringsplan.md) och [kodningschecklistan](./kodningschecklista.md).
 
