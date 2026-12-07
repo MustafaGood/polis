@@ -18,7 +18,7 @@ Planerad programmeringsperiod: 28 december 2026–15 januari 2027. Utgå från [
 
 **4–10 januari 2027**
 
-- [ ] Öppna [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars) och [vote-view.js](../client-participation/js/views/vote-view.js).
+- [x] Öppna [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars) och [vote-view.js](../client-participation/js/views/vote-view.js).
 - [ ] Testa att Tab och Shift+Tab når knapparna och att Enter och mellanslag aktiverar dem. Kriterium: 2.1.1.
 - [ ] Behåll knapparnas inbyggda tangentbordsstöd. Lägg inte till `tabindex` eller tangentbordslyssnare om det inbyggda beteendet fungerar.
 - [ ] Testa fokusordningen och vad som händer med fokus när nästa påstående visas. Undersök och ändra omrenderingen vid behov så att deltagaren kan fortsätta navigera. Kriterium: 2.4.3.
