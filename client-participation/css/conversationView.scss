@@ -54,9 +54,12 @@ body {
     box-shadow ease-in-out 0.15s;
 }
 
+#comment_shower a:focus,
+#comment_shower button:focus,
+#comment_shower input:focus,
+#comment_shower textarea:focus,
 #comment_form_textarea:focus,
-#comment_button:focus,
-.reactionButton:focus {
+#comment_button:focus {
   outline: 3px solid #005fcc;
   outline-offset: 2px;
 }
