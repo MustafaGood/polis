@@ -16,6 +16,8 @@ Jag har planerat tre veckors programmering från den 28 december 2026 till den 1
 
 I [analysen och förbättringsförslagen](./analys-och-forbattringsforslag.md) sammanfattar jag fynden, deras möjliga påverkan, prioriteringar och begränsningar.
 
+Inför programmeringsperioden finns även en [förberedelseplan](./forberedelseplan.md) med lokal Docker-start, verktyg och en manuell teststrategi.
+
 ## Länkar
 
 Jag följer arbetet i mitt [projekt på GitHub](https://github.com/users/MustafaGood/projects/10). Koden som hör till det valda flödet finns i [deltagarklienten](../client-participation).
