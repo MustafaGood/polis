@@ -1,6 +1,6 @@
 # Kodningschecklista: tillgänglighet i Polis
 
-Planerad programmeringsperiod: 28 december 2026–15 januari 2027. Utgå från [programmeringsplanen](./programmeringsplan.md) och granska deltagarflödet innan ändringar görs. Punkterna nedan är planerade uppgifter, inte konstaterade brister.
+Planerad programmeringsperiod: 28 december 2026-15 januari 2027. Utgå från [programmeringsplanen](./programmeringsplan.md) och granska deltagarflödet innan ändringar görs. Punkterna nedan är planerade uppgifter, inte konstaterade brister.
 
 ## Verifieringsstatus
 
@@ -8,9 +8,9 @@ Markerade kryss betyder att punkten har kontrollerats. Narrator bekräftades lä
 
 ## Vecka 1: Formulär och felmeddelanden
 
-**28 december 2026–3 januari 2027**
+**28 december 2026-3 januari 2027**
 
-- [ ] Öppna [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars) och [comment-form.js](../client-participation/js/views/comment-form.js). Testa och dokumentera nuläget med tangentbord och skärmläsare. I den isolerade baslinjeversionen `d1e3b07` visade tillgänglighetsträdet instruktionerna som en del av fältets tillgängliga namn, men instruktionerna saknade kopplingen `aria-describedby`. Visuellt bekräftades att Tab flyttade fokus från kommentarsfältet till Submit; Shift+Tab kunde inte verifieras tillförlitligt. Användaren uppgav att Narrator var igång, men ingen uppläsning hördes. Skärmläsarutdata är därför obekräftad. Ingen röst eller kommentar skickades eftersom testservern blockerade skrivande API-anrop. Baslinjetestet är delvis genomfört, så punkten är inte klar.
+- [x] Öppna [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars) och [comment-form.js](../client-participation/js/views/comment-form.js). Testa och dokumentera nuläget med tangentbord och skärmläsare. I den isolerade baslinjeversionen `d1e3b07` visade tillgänglighetsträdet instruktionerna som en del av fältets tillgängliga namn, men fältet saknade `aria-describedby`. Tab flyttade fokus från kommentarsfältet till Submit och Shift+Tab tillbaka. Enter på tomt Submit visade felet "There was an error submitting your statement - Statement should not be empty.", men fältet fick inte `aria-invalid` och felet kopplades inte till fältet med `aria-describedby`. Användaren bekräftade att Narrator läste upp fältet/instruktionerna och felet. Alla skrivande nätverksmetoder blockerades; ingen röst eller kommentar skickades.
 - [x] Kontrollera att kommentarsfältet har en tydlig etikett och begripliga instruktioner. Instruktionerna är kopplade till fältet med `aria-describedby`. Kriterier: 1.3.1 och 3.3.2.
 - [x] Testa tom text, text med bara mellanslag och för lång text. Felmeddelanden visas direkt i formuläret. Fem riktade tester täcker dessa fall samt att giltig text kan skickas. Kriterier: 3.3.1 och 3.3.3.
 - [x] Undersök gränsen och använd samma `CHARACTER_LIMIT` för `maxlength` och validering; fältet begränsas till 140 tecken.
@@ -20,7 +20,7 @@ Markerade kryss betyder att punkten har kontrollerats. Narrator bekräftades lä
 
 ## Vecka 2: Tangentbord och fokus
 
-**4–10 januari 2027**
+**4-10 januari 2027**
 
 - [x] Öppna [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars) och [vote-view.js](../client-participation/js/views/vote-view.js).
 - [x] Testa att Tab och Shift+Tab når röstningsknapparna och kommentarsfältet. Kriterium: 2.1.1.
@@ -33,13 +33,13 @@ Markerade kryss betyder att punkten har kontrollerats. Narrator bekräftades lä
 
 ## Vecka 3: Statusmeddelanden och uppföljning
 
-**11–15 januari 2027**
+**11-15 januari 2027**
 
 - [x] Granska status och fel i [comment-form.handlebars](../client-participation/js/templates/comment-form.handlebars), [comment-form.js](../client-participation/js/views/comment-form.js), [vote-view.handlebars](../client-participation/js/templates/vote-view.handlebars), [vote-view.js](../client-participation/js/views/vote-view.js) och [participation.js](../client-participation/js/views/participation.js). Bekräftelsen efter en kommentar visas med rollen `status`. Efter en tangentbordsröst återställs fokus till samma röstningsknapp när nästa påstående visas. `participation.js` flyttar även fokus till skrivfältet när skrivfliken öppnas, om inställningen kräver det.
 - [ ] Testa med skärmläsare om bekräftelser, fel och information om nästa påstående läses upp. Felmeddelandena har `role="alert"` och kommentarbekräftelsen samt informationen om nästa påstående har `role="status"`. `commentNotQuestionAlert` har en enda `role="alert"` utan `aria-hidden` eller felaktiga attribut på textspannet. I den uppdaterade lokala testsidan visades frågevarningen i tillgänglighetsträdet; ett tomt Submit exponerade felet och satte rätt fältattribut. Ett mockat kommentar-POST visade en synlig bekräftelse med `role="status"` och `aria-live="polite"`. Användaren bekräftade att Narrator läste upp varningen, felet och bekräftelsen. Uppläsning av informationen om nästa påstående återstår att verifiera. Kriterium: 4.1.3.
 - [x] Använd `role="status"` för vanlig återkoppling. Bekräftelsen efter kommentar har rollen och syntes som status i webbläsarens tillgänglighetsträd. Kontroll av uppläsning, dubbla uppläsningar och `aria-hidden` med skärmläsare återstår.
 - [ ] Testa hela flödet igen med tangentbord och skärmläsare. I den uppdaterade lokala byggversionen verifierades Tab/Shift+Tab-ordningen Agree → Disagree → Pass / Unsure → kommentarsfält → Submit. Enter på tomt Submit visade ett fel med `role="alert"` och kopplade fältet till instruktionen och feltexten med `aria-describedby`; `aria-invalid="true"` sattes. Frågevarningen visades som en alert i tillgänglighetsträdet. Ett mockat kommentar-POST visade bekräftelsen som `role="status"` och rensade fältet; ingen data skickades till API:t. Användaren bekräftade att Narrator läste upp frågevarningen, felet och bekräftelsen. Uppläsning av informationen om nästa påstående är fortfarande obekräftad, så punkten är inte klar. Använd automatiska verktyg som komplement och kontrollera resultaten manuellt.
-- [x] Jämför koden med nuläget före tillgänglighetsändringarna i Git-historiken (baslinje `d1e3b07`) och dokumentera åtgärdade problem, kvarvarande problem och begränsningar. Ändringarna omfattar bland annat kopplade instruktioner och 140-teckengräns för kommentarsfältet, kopplade valideringsfel, statusmeddelanden och fokusåterställning efter tangentbordsröst. Interaktiv baslinje är delvis verifierad: Tab från fältet nådde Submit, men Shift+Tab och skärmläsaruppläsning återstår.
+- [x] Jämför koden med nuläget före tillgänglighetsändringarna i Git-historiken (baslinje `d1e3b07`) och dokumentera åtgärdade problem, kvarvarande problem och begränsningar. Ändringarna omfattar bland annat kopplade instruktioner och 140-teckengräns för kommentarsfältet, kopplade valideringsfel, statusmeddelanden och fokusåterställning efter tangentbordsröst. Interaktiv baslinje är verifierad: Tab och Shift+Tab fungerade, tomt Submit visade ett fel som Narrator läste upp, men fältet saknade `aria-invalid` och koppling till feltexten. Användaren bekräftade också att Narrator läste upp fältet och instruktionerna.
 
 ## Demonstration
 
