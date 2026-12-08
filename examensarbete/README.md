@@ -14,6 +14,8 @@ Jag utgår från min [projektplan](./projektplan.pdf) och har samlat planeringen
 
 Jag har planerat tre veckors programmering från den 28 december 2026 till den 15 januari 2027. Under den tiden ska jag arbeta med formulär och felmeddelanden, tangentbord och fokus samt återkoppling till deltagaren. Mer information finns i [programmeringsplanen](./programmeringsplan.md) och [kodningschecklistan](./kodningschecklista.md).
 
+I [analysen och förbättringsförslagen](./analys-och-forbattringsforslag.md) sammanfattar jag fynden, deras möjliga påverkan, prioriteringar och begränsningar.
+
 ## Länkar
 
 Jag följer arbetet i mitt [projekt på GitHub](https://github.com/users/MustafaGood/projects/10). Koden som hör till det valda flödet finns i [deltagarklienten](../client-participation).
