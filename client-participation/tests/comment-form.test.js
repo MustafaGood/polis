@@ -5,6 +5,7 @@ const test = require("node:test");
 const vm = require("node:vm");
 
 const source = fs.readFileSync(path.join(__dirname, "../js/views/comment-form.js"), "utf8");
+const template = fs.readFileSync(path.join(__dirname, "../js/templates/comment-form.handlebars"), "utf8");
 const constants = require("../js/util/constants");
 
 function createView(initialText) {
@@ -122,6 +123,13 @@ function submit(text) {
   result.view.submitComment.call(result.view);
   return result;
 }
+
+test("comment question tip is exposed as a single alert", () => {
+  const alert = template.match(/<p\s+id="commentNotQuestionAlert"[\s\S]*?<\/p>/);
+  assert.ok(alert);
+  assert.equal((alert[0].match(/role="alert"/g) || []).length, 1);
+  assert.doesNotMatch(alert[0], /aria-hidden|aria-invalid/);
+});
 
 test("blank and whitespace-only comments show the inline empty error", () => {
   for (const text of ["", "   ", "\n\t "]) {
